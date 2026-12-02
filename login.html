@@ -82,6 +82,13 @@ input:focus{outline:3px solid var(--foco);outline-offset:2px;border-color:#000}
   h1{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:1ms!important}}
+.ciencia{border:2px solid #000;border-radius:10px;padding:6px 16px;margin:10px 0;background:#FAFAFA}
+.ciencia p{margin:10px 0;font-size:15.5px}
+.ciencia .eua{border-left:5px solid var(--laranja);background:#FFF4EB;padding:8px 12px;border-radius:0 6px 6px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;font-weight:600;cursor:pointer}
+.chk input{flex:none;width:26px;height:26px;min-height:0;margin:2px 0 0;padding:0;accent-color:#000}
+.sair{display:block;width:100%;margin-top:14px;background:none;border:0;font:600 15px var(--fonte);color:var(--apoio);text-decoration:underline;cursor:pointer;padding:10px}
+.btn:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -130,6 +137,21 @@ input:focus{outline:3px solid var(--foco);outline-offset:2px;border-color:#000}
         <button id="b2" class="btn" type="submit"><span>Salvar e entrar</span><i class="gira" aria-hidden="true"></i></button>
       </form>
 
+      <form id="f-ciencia" hidden novalidate>
+        <h1>Antes de entrar</h1>
+        <p class="sub">Leia as regras de privacidade do sistema. Isso é pedido uma vez e quando o texto mudar.</p>
+        <div class="ciencia">
+          <p>O SevIA guarda os dados da sua empresa: inspeções, relatórios e auditorias, com nome, matrícula, assinaturas e fotos.</p>
+          <p><b>A inteligência artificial analisa as fotos e textos que você enviar.</b> Evite fotos com rostos, documentos ou nomes legíveis.</p>
+          <p class="eua"><b>Os dados ficam em servidor nos Estados Unidos (Oregon).</b> Isso é transferência internacional de dados, com as garantias descritas na política.</p>
+          <p>Você pode pedir acesso, correção, cópia ou exclusão dos seus dados.</p>
+        </div>
+        <p class="dica"><a href="privacidade.html#p1" target="_blank" rel="noopener">Ler a Política de Privacidade</a> · <a href="privacidade.html#termos" target="_blank" rel="noopener">Ler os Termos de Uso</a></p>
+        <label class="chk" for="ck"><input type="checkbox" id="ck"><span>Li e estou ciente da Política de Privacidade e dos Termos de Uso, inclusive de que a IA analisa as fotos que eu enviar.</span></label>
+        <button id="b3" class="btn" type="submit" disabled><span>Continuar</span><i class="gira" aria-hidden="true"></i></button>
+        <button id="sair" class="sair" type="button">Sair</button>
+      </form>
+
       <div id="msg" role="alert" aria-live="polite"></div>
       <p class="ajuda">Esqueceu a senha ou ainda não tem acesso? Peça à administradora do sistema.</p>
     </div>
@@ -163,6 +185,7 @@ try{if(sessionStorage.getItem('sevia.inativo')){sessionStorage.removeItem('sevia
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 const { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY } = window.SEVIA_CONFIG; // vem de config.js
 const APP_URL = "./index.html"; // página do sistema, depois do login
+const VERSAO_PRIVACIDADE = "1.0"; // mude aqui e em privacidade.html para pedir nova ciência
 const DOMINIO = "login.sevia.interno"; // o mesmo da função admin-usuarios
 const loginDe = (u) => `${u.trim().toLowerCase().replace(/\s+/g, "")}@${DOMINIO}`;
 
@@ -175,7 +198,7 @@ const ocupado = (btn, on) => { btn.disabled = on; btn.setAttribute("aria-busy", 
 async function perfilAtual() {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return null;
-  const { data } = await sb.from("sevia_perfis").select("nome,perfil,ativo,trocar_senha").eq("id", user.id).single();
+  const { data } = await sb.from("sevia_perfis").select("nome,perfil,ativo,trocar_senha,ciencia_versao").eq("id", user.id).single();
   return data;
 }
 
@@ -183,6 +206,7 @@ async function depoisDoLogin() {
   const p = await perfilAtual();
   if (!p || !p.ativo) { await sb.auth.signOut(); msg("Acesso desativado ou não cadastrado. Fale com a administradora."); return; }
   if (p.trocar_senha) { $("#f-login").hidden = true; $("#f-troca").hidden = false; $("#n1").focus(); return; }
+  if (p.ciencia_versao !== VERSAO_PRIVACIDADE) { $("#f-login").hidden = true; $("#f-troca").hidden = true; $("#f-ciencia").hidden = false; $("#ck").focus(); return; }
   location.href = APP_URL;
 }
 
@@ -208,8 +232,20 @@ $("#f-troca").addEventListener("submit", async (e) => {
   const { error } = await sb.auth.updateUser({ password: a });
   if (error) { ocupado($("#b2"), false); msg("Não foi possível trocar a senha: " + error.message); return; }
   await sb.rpc("sevia_concluir_troca_senha");
+  $("#f-troca").hidden = true;
+  await depoisDoLogin();
+});
+
+$("#ck").addEventListener("change", () => { $("#b3").disabled = !$("#ck").checked; });
+$("#f-ciencia").addEventListener("submit", async (e) => {
+  e.preventDefault(); msg("");
+  if (!$("#ck").checked) { msg("Marque a caixa para continuar."); return; }
+  ocupado($("#b3"), true);
+  const { error } = await sb.rpc("sevia_registrar_ciencia", { v: VERSAO_PRIVACIDADE });
+  if (error) { ocupado($("#b3"), false); msg("Não foi possível registrar agora. Tente de novo."); return; }
   location.href = APP_URL;
 });
+$("#sair").addEventListener("click", async () => { await sb.auth.signOut(); try { localStorage.removeItem("sevia.perfil"); } catch (e) {} location.reload(); });
 
 // já logado? segue o mesmo caminho (e força a troca, se pendente)
 sb.auth.getSession().then(({ data }) => { if (data.session) depoisDoLogin(); });

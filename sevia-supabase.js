@@ -24,7 +24,7 @@
 
   /* ---------- sessão e perfil ---------- */
   /* ---------- modo sem internet (etapa 1: abrir e consultar) ---------- */
-  var CK = "sevia.perfil", semSinal = false;
+  var CK = "sevia.perfil", semSinal = false, VERSAO_PRIVACIDADE = "1.0"; /* igual ao de login.html e privacidade.html */
   function semRede(e) {
     var m = String((e && (e.message || e.name)) || e || "");
     return !navigator.onLine || /fetch|network|load failed|timeout|offline/i.test(m);
@@ -131,6 +131,7 @@
     var r = await sb.from("sevia_perfis").select("*").eq("id", uid).maybeSingle();
     if (!r.data && r.error && g && g.id === uid && semRede(r.error)) { r = { data: g }; semSinal = true; faixa(); }
     if (!r.data || !r.data.ativo || r.data.trocar_senha) { await sb.auth.signOut(); try { localStorage.removeItem(CK); } catch (e) {} return toLogin(); }
+    if (!semSinal && r.data.ciencia_versao !== VERSAO_PRIVACIDADE) return toLogin(); /* ciência da política pendente: o login mostra a tela */
     perfil = r.data;
     try { localStorage.setItem(CK, JSON.stringify(perfil)); } catch (e) {}
     window.SEVIA_PERFIL = perfil.perfil;
