@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head>
-<!-- versao-sevia 2026-12-11-1100 apresentacao-de-volta --><meta charset="utf-8"><script>/* visitante novo vai para a apresentação; quem já entrou neste aparelho segue para o sistema */(function(){try{var t=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){t=true;break;}}if(t){localStorage.setItem("sevia.jaEntrou","1");return;}var app=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;if(!app&&!localStorage.getItem("sevia.jaEntrou"))location.replace("apresentacao.html");}catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SevIA"><script>window.__pwa=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwa=e});window.addEventListener("appinstalled",function(){window.__pwa=null});if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="sevia-supabase.js"></script><title>SevIA SST 4.0</title>
+<!-- versao-sevia 2026-12-11-1200 painel-power-bi --><meta charset="utf-8"><script>/* visitante novo vai para a apresentação; quem já entrou neste aparelho segue para o sistema */(function(){try{var t=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){t=true;break;}}if(t){localStorage.setItem("sevia.jaEntrou","1");return;}var app=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;if(!app&&!localStorage.getItem("sevia.jaEntrou"))location.replace("apresentacao.html");}catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SevIA"><script>window.__pwa=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwa=e});window.addEventListener("appinstalled",function(){window.__pwa=null});if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="sevia-supabase.js"></script><title>SevIA SST 4.0</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>(function(){function t(){var m='auto';try{m=localStorage.getItem('sevia-tema')||'auto'}catch(e){}return m==='escuro'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'escuro':'claro'}window.__aplicaTema=function(){var x=t(),d=document.documentElement;d.setAttribute('data-tema',x);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',x==='escuro'?'#000000':'#000000')};window.__aplicaTema();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',window.__aplicaTema)}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -524,6 +524,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 select,input,textarea{max-width:100%;text-overflow:ellipsis}
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+</style><style id="ix-powerbi">
+/* Painel de indicadores no estilo Power BI (paleta Fluent 2) */
+.ix{--ix-trilho:#EBEBEB}
+html:not([data-tema="escuro"]) .ix{background:#F5F5F5;border-radius:12px;padding:10px;gap:10px}
+html:not([data-tema="escuro"]) .ix-card,html:not([data-tema="escuro"]) .ix-k{background:#fff;border:1px solid #E0E0E0;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html:not([data-tema="escuro"]) .ix-card h2{font-size:15px;color:#242424}
+html:not([data-tema="escuro"]) .ix-sub,html:not([data-tema="escuro"]) .ix-k .l{color:#616161}
+html:not([data-tema="escuro"]) .ix-k .n{font-size:30px;font-weight:700;color:#242424}
+html:not([data-tema="escuro"]) .ix-k.bad{border-top:3px solid #C50F1F;background:#fff}
+html:not([data-tema="escuro"]) .ix-k.bad .n{color:#C50F1F}
+html:not([data-tema="escuro"]) .ix-k.bad .l{color:#A80000}
+html:not([data-tema="escuro"]) .ix-seg{background:#fff;border:1px solid #E0E0E0}
+html:not([data-tema="escuro"]) .ix-seg button[aria-pressed="true"]{background:#0F6CBD;color:#fff}
+html:not([data-tema="escuro"]) .ix-hero{background:#fff;color:#242424;border:1px solid #E0E0E0;border-radius:10px}
+html:not([data-tema="escuro"]) .ix-hero span{color:#616161}
+html:not([data-tema="escuro"]) .ix-hero .up{color:#107C10}
+html:not([data-tema="escuro"]) .ix-hero .dn{color:#C50F1F}
+html:not([data-tema="escuro"]) .ix-bar .t{background:#EBEBEB}
+.ix-bar .t i{background:#0F6CBD}
+html[data-tema="escuro"] .ix{--ix-trilho:#3A3A3A}
+html[data-tema="escuro"] .ix-hero{color:#fff}
+.ix-xbtn{display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-size:13px;color:inherit;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;margin:0;cursor:pointer}
+button.ix-bar.ix-xbtn{flex-direction:column;align-items:stretch;gap:5px;margin:0;padding:6px 8px}
+.ix-xbtn:hover{background:rgba(15,108,189,.06)}
+.ix-xbtn.on{background:rgba(15,108,189,.10);border-color:#0F6CBD}
+.ix-xbtn span{flex:1}
+.ix-mv{display:block;font-size:12px;font-weight:700;text-align:center;line-height:1;margin-bottom:4px;color:inherit}
+.ix-faixa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.ix-chip{font:inherit;font-size:13px;font-weight:600;color:#0F6CBD;background:#EBF3FC;border:1px solid #B4D6FA;border-radius:999px;padding:6px 12px;cursor:pointer}
+.ix-limpa{font:inherit;font-size:13px;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
+@media (min-width:760px){
+  .ix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ix>.ix-seg,.ix>.ix-kpis,.ix>.ix-faixa{grid-column:1/-1}
+  .ix>.ix-hero{align-self:stretch}
+  .ix-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style></head><body>
 
 <div id="app"></div>
@@ -1086,10 +1122,18 @@ function viewIndicadores(){
     var ids2={};S.insp.forEach(function(i){if((S.pf.empresa==='todas'||i.empresaId===S.pf.empresa)&&unOk(i)&&tecOk(i)&&noTipo(i)&&(i.data||'')>=mn&&(i.data||'')<mx)ids2[i.id]=1});
     var n2=S.ncs.filter(function(n){return ids2[n.inspId]}),c2=n2.filter(function(n){return n.classificacao==='Conformidade'}).length;
     if(n2.length)ant=cp-pct(c2,n2.length)}
+  /* filtragem cruzada (como no Power BI): toque no grau de risco ou na norma */
+  if(S.pf.xg||S.pf.xn){
+    var mmx=fn.filter(function(n){return n.classificacao!=='Conformidade'&&(!S.pf.xg||grau(n)===S.pf.xg)&&(!S.pf.xn||ixNormaKey(n)===S.pf.xn)});
+    var iix={};mmx.forEach(function(n){iix[n.inspId]=1});
+    fi=fi.filter(function(i){return iix[i.id]});fn=mmx;nc=mmx;
+    ns={};fn.forEach(function(n){ns[n.id]=1});fa=base.fa.filter(function(a){return ns[a.ncId]});
+    nIns=fi.filter(isIns).length;nFot=fi.length-nIns;
+  }
   var atras=fa.filter(vencida).length,conc=fa.filter(acaoConc).length,andam=fa.length-conc-atras;
   var gr={};GRAUS.forEach(function(g){gr[g]=0});nc.forEach(function(n){var g=grau(n);if(gr[g]!=null)gr[g]++});
-  var CG={'Crítico':'#7F1D1D','Alto':'#E5483D','Médio':'#F5B342','Baixo':'#7BB77F'};
-  var tema={};nc.forEach(function(n){var k=(!n.norma||n.norma===PENDENTE)?'Norma a definir':(String(n.norma).match(/\b(NR|IT|NBR|NFPA)[\s-]?\d+(\.\d+)?/i)||[String(n.norma).trim().slice(0,38)])[0].toUpperCase().replace(/\s+/g,' ').replace(/^(NR|IT|NBR|NFPA) ?-?(\d)/,function(m,a,b){return a+(a==='IT'?' ':'-')+b});tema[k]=(tema[k]||0)+1});
+  var CG={'Crítico':'#C50F1F','Alto':'#F7630C','Médio':'#EAA300','Baixo':'#6BB700'};
+  var tema={};nc.forEach(function(n){var k=ixNormaKey(n);tema[k]=(tema[k]||0)+1});
   var temas=Object.keys(tema).map(function(k){return {l:k,v:tema[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,6);
   var mx2=Math.max.apply(null,temas.map(function(t){return t.v}).concat([1]));
   var un={};fi.forEach(function(i){var k=(S.pf.empresa==='todas'?empNome(i)+' · ':'')+(i.unidade||'Sem unidade');var o=un[k]||(un[k]={f:0,s:0,n:0,c:0});if(isIns(i))o.s++;else o.f++;ncsDe(i.id).forEach(function(x){if(x.classificacao==='Conformidade')o.c++;else o.n++})});
@@ -1107,12 +1151,12 @@ function viewIndicadores(){
   var kp=isF?kpi(nFot,'Relatórios fotográficos','#inspecoes')+kpi(ng,'Grupos de fotos','#inspecoes')+kpi(nf,'Fotos registradas','#inspecoes')+kpi(nFR?Math.round(nf/nFR):'-','Fotos por relatório','#inspecoes')
     :(isI?kpi(nIns,'Inspeções de segurança','#inspecoes')+kpi(fn.length,'Itens avaliados','#ncs')+kpi(nc.length,'Não conformidades','#ncs')+kpi(atras,'Ações atrasadas','#acoes',atras>0)
     :kpi(nFot,'Relatórios fotográficos','#inspecoes')+kpi(nIns,'Inspeções de segurança','#inspecoes')+kpi(nc.length,'Não conformidades','#ncs')+kpi(atras,'Ações atrasadas','#acoes',atras>0));
-  var hero='<section class="ix-hero"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="Conformidade geral '+(cp==null?'sem dados':cp+' por cento')+'" style="flex:none"><circle cx="46" cy="46" r="38" fill="none" stroke="#3A3A3A" stroke-width="10"/>'+(cp?'<circle cx="46" cy="46" r="38" fill="none" stroke="#FA6905" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+ring+' 239" transform="rotate(-90 46 46)"/>':'')+'<text x="46" y="53" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">'+(cp==null?'-':cp+'%')+'</text></svg><div><b>Conformidade geral</b><span>Itens conformes nas inspeções do período.</span>'+(ant==null?'':'<span class="'+(ant>=0?'up':'dn')+'">'+(ant>=0?'▲ ':'▼ ')+Math.abs(ant)+' pontos sobre o período anterior</span>')+'</div></section>';
-  var blocoIns=hero+ixCard('Risco das não conformidades',nc.length+' itens',GRAUS.map(function(g){return {l:g,v:gr[g],c:CG[g]}}),String(nc.length),'itens','Não conformidades por grau de risco')+
-  ixCard('Planos de ação',fa.length+' no total',[{l:'Concluído',v:conc,c:'#1B7F3A'},{l:'Em andamento',v:andam,c:'#F5B342'},{l:'Vencido',v:atras,c:'#B3261E'}],fa.length?pct(conc,fa.length)+'%':'-','concluídas','Planos de ação por situação')+
-  '<section class="ix-card"><div class="ix-h"><h2>Não conformidades por norma</h2></div>'+(temas.length?temas.map(function(t){return '<div class="ix-bar"><div><span>'+esc(t.l)+'</span><b>'+t.v+'</b></div><div class="t"><i style="width:'+Math.round(t.v/mx2*100)+'%"></i></div></div>'}).join(''):'<p class="muted small">Sem não conformidades neste filtro.</p>')+'</section>';
-  var legM=(isI?'':'<div><i style="background:#FA6905"></i><span>Fotográficos</span></div>')+(isF?'':'<div><i style="background:#000"></i><span>Inspeções</span></div>');
-  var mes='<section class="ix-card"><div class="ix-h"><h2>Por mês</h2><span class="ix-sub">Últimos 12 meses</span></div><div class="ix-mes" role="img" aria-label="Documentos por mês, total '+fi.length+'">'+mF.map(function(m,k){var f=m.v,sI=mS[k].v;return '<div title="'+m.l+': '+f+' fotográficos, '+sI+' inspeções"><div style="height:'+Math.round(sI/mxm*120)+'px;background:#000;border-radius:3px 3px 0 0"></div><div style="height:'+Math.round(f/mxm*120)+'px;background:#FA6905"></div></div>'}).join('')+'</div><div class="ix-ax"><span>'+mF[0].l+'</span><span>'+mF[6].l+'</span><span>'+mF[11].l+'</span></div>'+
+  var hero='<section class="ix-hero"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="Conformidade geral '+(cp==null?'sem dados':cp+' por cento')+'" style="flex:none"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--ix-trilho,#EBEBEB)" stroke-width="10"/>'+(cp?'<circle cx="46" cy="46" r="38" fill="none" stroke="#0F6CBD" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+ring+' 239" transform="rotate(-90 46 46)"/>':'')+'<text x="46" y="53" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">'+(cp==null?'-':cp+'%')+'</text></svg><div><b>Conformidade geral</b><span>Itens conformes nas inspeções do período.</span>'+(ant==null?'':'<span class="'+(ant>=0?'up':'dn')+'">'+(ant>=0?'▲ ':'▼ ')+Math.abs(ant)+' pontos sobre o período anterior</span>')+'</div></section>';
+  var blocoIns=hero+ixCardX('Risco das não conformidades',nc.length+(nc.length===1?' item':' itens')+' · toque para filtrar',GRAUS.map(function(g){return {l:g,v:gr[g],c:CG[g]}}),String(nc.length),'itens','Não conformidades por grau de risco','ix-xg',S.pf.xg)+
+  ixCard('Planos de ação',fa.length+' no total',[{l:'Concluído',v:conc,c:'#107C10'},{l:'Em andamento',v:andam,c:'#EAA300'},{l:'Vencido',v:atras,c:'#C50F1F'}],fa.length?pct(conc,fa.length)+'%':'-','concluídas','Planos de ação por situação')+
+  '<section class="ix-card"><div class="ix-h"><h2>Não conformidades por norma</h2><span class="ix-sub">toque para filtrar</span></div>'+(temas.length?temas.map(function(t){var on=S.pf.xn===t.l;return '<button type="button" class="ix-bar ix-xbtn'+(on?' on':'')+'" data-act="ix-xn" data-id="'+esc(t.l)+'" aria-pressed="'+on+'"><div><span>'+esc(t.l)+'</span><b>'+t.v+'</b></div><div class="t"><i style="width:'+Math.round(t.v/mx2*100)+'%"></i></div></button>'}).join(''):'<p class="muted small">Sem não conformidades neste filtro.</p>')+'</section>';
+  var legM=(isI?'':'<div><i style="background:#0F6CBD"></i><span>Fotográficos</span></div>')+(isF?'':'<div><i style="background:#5CA9E8"></i><span>Inspeções</span></div>');
+  var mes='<section class="ix-card"><div class="ix-h"><h2>Por mês</h2><span class="ix-sub">Últimos 12 meses</span></div><div class="ix-mes" role="img" aria-label="Documentos por mês, total '+fi.length+'">'+mF.map(function(m,k){var f=m.v,sI=mS[k].v;return '<div title="'+m.l+': '+f+' fotográficos, '+sI+' inspeções"><span class="ix-mv">'+((f+sI)||'')+'</span><div style="height:'+Math.round(sI/mxm*105)+'px;background:#5CA9E8;border-radius:3px 3px 0 0"></div><div style="height:'+Math.round(f/mxm*105)+'px;background:#0F6CBD"></div></div>'}).join('')+'</div><div class="ix-ax"><span>'+mF[0].l+'</span><span>'+mF[6].l+'</span><span>'+mF[11].l+'</span></div>'+
   (isT?'<div class="ix-lg" style="flex-direction:row;gap:16px">'+legM+'</div>':'')+'</section>';
   var fotosPorUn={};fi.forEach(function(i){if(isIns(i))return;var k=(S.pf.empresa==='todas'?empNome(i)+' · ':'')+(i.unidade||'Sem unidade');var c=(i.fotos||[]).length;(i.grupos||[]).forEach(function(g){c+=(g.fotos||[]).length});fotosPorUn[k]=(fotosPorUn[k]||0)+c});
   var unL=uL.map(function(k){var o=un[k],t=o.c+o.n,sub=isF?o.f+(o.f===1?' relatório':' relatórios')+' · '+(fotosPorUn[k]||0)+' fotos':(isI?o.s+(o.s===1?' inspeção':' inspeções')+' · '+o.n+(o.n===1?' não conformidade':' não conformidades'):o.f+(o.f===1?' fotográfico':' fotográficos')+' · '+o.s+(o.s===1?' inspeção':' inspeções')+' · '+o.n+(o.n===1?' não conformidade':' não conformidades'));
@@ -1131,7 +1175,7 @@ function viewIndicadores(){
   var tL=Object.keys(porT).map(function(k){return porT[k]}).sort(function(a,b){return (b.f+b.s)-(a.f+a.s)||a.l.localeCompare(b.l)});
   var porTec='<section class="ix-card"><div class="ix-h"><h2>Por técnico</h2><span class="ix-sub">quem criou cada relatório</span></div>'+(tL.length?tL.map(function(r){
     var tot=r.f+r.s,det=isF?r.f+(r.f===1?' relatório':' relatórios'):(isI?r.s+(r.s===1?' inspeção':' inspeções'):r.f+(r.f===1?' fotográfico':' fotográficos')+' · '+r.s+(r.s===1?' inspeção':' inspeções'));
-    return '<div class="ae-set"><div class="ae-set-h"><b>'+esc(r.l)+'</b><span>'+tot+(tot===1?' relatório':' relatórios')+'</span></div><div class="ix-bar"><div class="t"><i style="width:'+Math.round(tot/(tL[0].f+tL[0].s)*100)+'%;background:#5B6CFF"></i></div></div><p class="muted small" style="margin:6px 0 0">'+det+' · '+r.c+(r.c===1?' concluído':' concluídos')+' · '+r.a+' em andamento ou vencido'+(r.a===1?'':'s')+'</p></div>'}).join(''):'<p class="muted small">Sem dados ainda neste filtro.</p>')+'</section>';
+    return '<div class="ae-set"><div class="ae-set-h"><b>'+esc(r.l)+'</b><span>'+tot+(tot===1?' relatório':' relatórios')+'</span></div><div class="ix-bar"><div class="t"><i style="width:'+Math.round(tot/(tL[0].f+tL[0].s)*100)+'%;background:#0F6CBD"></i></div></div><p class="muted small" style="margin:6px 0 0">'+det+' · '+r.c+(r.c===1?' concluído':' concluídos')+' · '+r.a+' em andamento ou vencido'+(r.a===1?'':'s')+'</p></div>'}).join(''):'<p class="muted small">Sem dados ainda neste filtro.</p>')+'</section>';
   var porUn='<section class="ix-card"><div class="ix-h"><h2>Por empresa e unidade</h2></div>'+(uL.length?unL:'<p class="muted small">Sem dados ainda neste filtro.</p>')+'</section>';
   var kpa=isF?[['Relatórios fotográficos',nFot],['Grupos de fotos',ng],['Fotos registradas',nf],['Fotos por relatório',nFR?Math.round(nf/nFR):'-']]
     :(isI?[['Inspeções de segurança',nIns],['Itens avaliados',fn.length],['Não conformidades',nc.length],['Ações atrasadas',atras]]
@@ -1140,11 +1184,11 @@ function viewIndicadores(){
   var hx2=function(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]};
   function pt(l,v,h){return {l:l,v:v,c:h,hex:h.slice(1),rgb:hx2(h)}}
   S.ixExp={tipo:tp,total:fi.length,
-    filtros:[['Empresa',empSel],['Unidade',S.pf.unidade==='todas'?'Todas':S.pf.unidade],['Período',({'30d':'Últimos 30 dias','90d':'Últimos 90 dias','12m':'Últimos 12 meses','tudo':'Todo o período'})[S.pf.periodo]||'-'],['Tipo',isF?'Fotográficos':(isI?'Inspeções':'Todos')],['TST',S.pf.tst==='todos'?'Todos':((tecOpcoes().filter(function(t){return t[0]===S.pf.tst})[0]||[])[1]||'-')]],
+    filtros:[['Empresa',empSel],['Unidade',S.pf.unidade==='todas'?'Todas':S.pf.unidade],['Período',({'30d':'Últimos 30 dias','90d':'Últimos 90 dias','12m':'Últimos 12 meses','tudo':'Todo o período'})[S.pf.periodo]||'-'],['Tipo',isF?'Fotográficos':(isI?'Inspeções':'Todos')],['TST',S.pf.tst==='todos'?'Todos':((tecOpcoes().filter(function(t){return t[0]===S.pf.tst})[0]||[])[1]||'-')]].concat(S.pf.xg?[['Grau de risco',S.pf.xg]]:[]).concat(S.pf.xn?[['Norma',S.pf.xn]]:[]),
     kpis:kpa.map(function(k,i){return [k[0],k[1],k[0]==='Ações atrasadas'&&atras>0]}),cp:cp,ant:ant,itens:fn.length,conf:conf,ncs:nc.length,
-    tipoParts:[pt('Fotográficos',nFot,'#FA6905'),pt('Inspeções',nIns,'#000000')],
+    tipoParts:[pt('Fotográficos',nFot,'#0F6CBD'),pt('Inspeções',nIns,'#5CA9E8')],
     risco:GRAUS.map(function(g){return pt(g,gr[g],CG[g])}),acoes:fa.length,
-    planos:[pt('Concluído',conc,'#1B7F3A'),pt('Em andamento',andam,'#F5B342'),pt('Vencido',atras,'#B3261E')],
+    planos:[pt('Concluído',conc,'#107C10'),pt('Em andamento',andam,'#EAA300'),pt('Vencido',atras,'#C50F1F')],
     normas:temas.map(function(t){return [t.l,t.v]}),
     meses:mF.map(function(m,k){return [m.l,m.v,mS[k].v]}),
     tecs:tL.map(function(r){var tot=r.f+r.s;return [r.l,tot,isF?r.f+(r.f===1?' relatório':' relatórios'):(isI?r.s+(r.s===1?' inspeção':' inspeções'):r.f+(r.f===1?' fotográfico':' fotográficos')+' · '+r.s+(r.s===1?' inspeção':' inspeções')),r.c,r.a]}),
@@ -1153,12 +1197,20 @@ function viewIndicadores(){
   '<div class="ix"><div class="ix-seg" role="group" aria-label="Tipo de documento">'+seg('todos','Tudo')+seg('foto','Fotográficos')+seg('insp','Inspeções')+seg('epi','EPI')+'</div>'+
   (isT||isI?'':'')+
   (isF?'':'')+
-  '<div class="ix-kpis">'+kp+'</div>'+
-  (isT?ixCard('Relatórios por tipo',fi.length+' no período',[{l:'Fotográficos',v:nFot,c:'#FA6905'},{l:'Inspeções',v:nIns,c:'#000000'}],String(fi.length),'relatórios','Relatórios por tipo'):'')+
+  ixFaixaX()+'<div class="ix-kpis">'+kp+'</div>'+
+  (isT?ixCard('Relatórios por tipo',fi.length+' no período',[{l:'Fotográficos',v:nFot,c:'#0F6CBD'},{l:'Inspeções',v:nIns,c:'#5CA9E8'}],String(fi.length),'relatórios','Relatórios por tipo'):'')+
   (isF?'':blocoIns)+mes+porTec+porUn+'</div>';
 }
 
 /* ---------- empresa ---------- */
+function ixNormaKey(n){return (!n.norma||n.norma===PENDENTE)?'Norma a definir':(String(n.norma).match(/\b(NR|IT|NBR|NFPA)[\s-]?\d+(\.\d+)?/i)||[String(n.norma).trim().slice(0,38)])[0].toUpperCase().replace(/\s+/g,' ').replace(/^(NR|IT|NBR|NFPA) ?-?(\d)/,function(m,a,b){return a+(a==='IT'?' ':'-')+b})}
+function ixCardX(t,sub,parts,center,csub,label,act,sel){
+  return '<section class="ix-card"><div class="ix-h"><h2>'+t+'</h2><span class="ix-sub">'+esc(sub)+'</span></div><div class="ix-dn">'+ixDonut(parts,center,csub,label)+'<div class="ix-lg">'+parts.map(function(x){var on=sel===x.l;return '<button type="button" class="ix-xbtn'+(on?' on':'')+'" data-act="'+act+'" data-id="'+esc(x.l)+'" aria-pressed="'+on+'"><i style="background:'+x.c+'"></i><span>'+esc(x.l)+'</span><b>'+x.v+'</b></button>'}).join('')+'</div></div></section>';
+}
+function ixFaixaX(){
+  if(!S.pf.xg&&!S.pf.xn)return '';
+  return '<div class="ix-faixa"><span>Filtrado por:</span>'+(S.pf.xg?'<button type="button" class="ix-chip" data-act="ix-xg" data-id="'+esc(S.pf.xg)+'">Risco '+esc(S.pf.xg)+' ✕</button>':'')+(S.pf.xn?'<button type="button" class="ix-chip" data-act="ix-xn" data-id="'+esc(S.pf.xn)+'">'+esc(S.pf.xn)+' ✕</button>':'')+'<button type="button" class="ix-limpa" data-act="ix-xclr">Limpar filtros</button></div>';
+}
 function viewEmpresas(){
   var L=S.empresas.slice().sort(function(a,b){return String(a.nome).localeCompare(String(b.nome))});
   return head('Empresa',podeEmpresa()?'Empresa, unidades e setores.':'Empresa, unidades e setores. Somente a Administradora e o Técnico ADM cadastram empresas.',podeEmpresa()?btn('Nova empresa','new-empresa','','btn-primary'):'')+
@@ -5053,6 +5105,9 @@ document.addEventListener('click',function(e){
     case 'emp-logo-rm':confirmar('Remover logomarca','A logomarca desta empresa será retirada ao salvar. Deseja remover?','Remover',function(){if(S.route&&S.route.draft){S.route.draft.logo='';var bx2=$('#emp-logo');if(bx2)bx2.innerHTML=empLogoHtml('')}});break;
     case 'instalar':instalarApp();break;
     case 'pf-tipo':S.pf.tipo=id;renderMain();break;
+    case 'ix-xg':S.pf.xg=S.pf.xg===id?'':id;renderMain();break;
+    case 'ix-xn':S.pf.xn=S.pf.xn===id?'':id;renderMain();break;
+    case 'ix-xclr':S.pf.xg='';S.pf.xn='';renderMain();break;
     case 'conc-tipo':S.concTipo=id;renderMain();break;
     case 'sair':if(window.SEVIA_SAIR)window.SEVIA_SAIR();break;
     case 'recarregar':recarregar();break;
